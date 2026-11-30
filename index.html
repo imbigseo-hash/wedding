@@ -8,6 +8,7 @@
   <!-- 카카오톡 및 SNS 링크 공유용 오픈그래프(OG) 메타 태그 -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="서대희 ♥ 박유정 결혼식에 초대합니다" />
+  <meta property="og:description" content="2027년 5월 8일 토요일 오후 1시 · 제이아트컨벤션 1층 아모르홀" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=85" />
 
   <!-- Tailwind CSS -->
@@ -293,6 +294,23 @@
     }
     .sig-drawn .sig-path {
       stroke-dashoffset: 0;
+    }
+
+    /* Gallery Spotlight Focus Vignetting */
+    .spotlight-card {
+      position: relative;
+      transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .spotlight-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: radial-gradient(circle at 50% 45%, transparent 52%, rgba(0, 0, 0, 0.38) 100%);
+      opacity: var(--vignette-opacity, 0.55);
+      transition: opacity 0.45s ease;
     }
 
     /* Dual-Track Reverse Film Strip Marquee */
@@ -678,7 +696,7 @@
       <figure class="mb-6">
         <div
           onclick="openLightbox(0)"
-          class="shutter-frame relative w-full aspect-[3/4] rounded-2xl cursor-pointer"
+          class="shutter-frame spotlight-card relative w-full aspect-[3/4] rounded-2xl cursor-pointer overflow-hidden"
         >
           <img
             src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=90"
@@ -701,7 +719,7 @@
         <figure id="dualColLeft" class="will-change-transform">
           <div
             onclick="openLightbox(1)"
-            class="shutter-frame relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer"
+            class="shutter-frame spotlight-card relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer overflow-hidden"
           >
             <img
               src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=90"
@@ -714,7 +732,7 @@
         <figure id="dualColRight" class="mt-10 will-change-transform">
           <div
             onclick="openLightbox(2)"
-            class="shutter-frame relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer"
+            class="shutter-frame spotlight-card relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer overflow-hidden"
           >
             <img
               src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=90"
@@ -729,7 +747,7 @@
       <figure class="mb-4">
         <div
           onclick="openLightbox(3)"
-          class="shutter-frame relative w-full aspect-[16/10] rounded-2xl cursor-pointer"
+          class="shutter-frame spotlight-card relative w-full aspect-[16/10] rounded-2xl cursor-pointer overflow-hidden"
         >
           <img
             src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=90"
@@ -804,6 +822,17 @@
          SECTION 4: 2027. 05. 08 CALENDAR & MECHANICAL SPLIT-FLAP COUNTDOWN
     ================================================================ -->
     <section id="calendarSection" class="editorial-layer-elevated px-6 py-20 text-center">
+      <!-- Real Moon Phase on 2027.05.08 (Lunar 4.3 Waxing Crescent) -->
+      <div class="flex flex-col items-center mb-3">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="2027년 5월 8일 밤하늘 초승달 위상">
+          <circle cx="14" cy="14" r="10.5" stroke="#D1D1D6" stroke-width="0.7" stroke-dasharray="1.5 2" />
+          <path d="M14 3.5 A10.5 10.5 0 0 1 14 24.5 A7.4 10.5 0 0 0 14 3.5 Z" fill="#1D1D1F" />
+        </svg>
+        <span class="font-editorial italic text-[11px] tracking-[0.2em] text-mutedgray mt-1.5">
+          Waxing Crescent · Lunar 04.03
+        </span>
+      </div>
+
       <p class="font-editorial italic text-[15px] tracking-[0.2em] text-mutedgray">Date &amp; Time</p>
       <h2 id="scrollDateTitle" class="font-editorial text-[32px] tracking-[0.04em] text-pureblack mt-1 will-change-transform">2027. 05. 08</h2>
       <p class="text-[13.5px] text-charcoal mt-1.5">토요일 오후 1시 (13:00)</p>
@@ -984,8 +1013,10 @@
     <!-- ===============================================================
          SECTION 6: INVERTED DARK LOOKBOOK FINALE (마음 전하실 곳 & 클로징)
     ================================================================ -->
-    <section id="darkFinaleSection" class="editorial-layer-dark px-6 pt-20 pb-24">
-      <div class="text-center mb-10">
+    <section id="darkFinaleSection" class="editorial-layer-dark relative overflow-hidden px-6 pt-20 pb-24">
+      <canvas id="finaleStarCanvas" class="pointer-events-none absolute inset-0 w-full h-full z-0" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 text-center mb-10">
         <p class="font-editorial italic text-[15px] tracking-[0.2em] text-white/50">With Gratitude</p>
         <h2 class="font-serifkr text-[20px] font-light text-purewhite mt-1.5">마음 전하실 곳</h2>
         <p class="text-[12.5px] text-white/60 leading-[1.8] mt-3">
@@ -994,7 +1025,7 @@
         </p>
       </div>
 
-      <div class="space-y-3">
+      <div class="relative z-10 space-y-3">
         <!-- Groom Side Account Accordion -->
         <div class="rounded-2xl border border-white/15 bg-white/[0.04] overflow-hidden">
           <button
@@ -1111,7 +1142,7 @@
       </div>
 
       <!-- Share Link & Closing Credits -->
-      <div class="mt-14 pt-10 border-t border-white/10 text-center">
+      <div class="relative z-10 mt-14 pt-10 border-t border-white/10 text-center">
         <div class="flex flex-wrap items-center justify-center gap-2.5">
           <button
             type="button"
@@ -1265,6 +1296,7 @@
     const dualGrid = document.getElementById('dualGrid');
     const dualColLeft = document.getElementById('dualColLeft');
     const dualColRight = document.getElementById('dualColRight');
+    const spotlightCards = document.querySelectorAll('.spotlight-card');
     const scrollParallaxImgs = document.querySelectorAll('.scroll-parallax-img');
     const runwayRibbonStage = document.getElementById('runwayRibbonStage');
     const runwayRibbonTop = document.getElementById('runwayRibbonTop');
@@ -1624,6 +1656,17 @@
           const scaleVal = 1.08 - Math.abs(centerNorm) * 0.06;
           const shiftY = centerNorm * 14;
           imgEl.style.transform = `translate3d(0, ${shiftY}px, 0) scale(${scaleVal})`;
+        }
+      });
+
+      // 3. Gallery Spotlight Focus Vignetting (Center frame shines brightest)
+      spotlightCards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < vh && rect.bottom > 0) {
+          const distFromCenter = Math.abs(rect.top + rect.height * 0.5 - vh * 0.5);
+          const focusRatio = clamp(1 - distFromCenter / (vh * 0.65), 0, 1);
+          card.style.opacity = `${0.68 + focusRatio * 0.32}`;
+          card.style.setProperty('--vignette-opacity', `${(1 - focusRatio) * 0.72}`);
         }
       });
 
@@ -2052,6 +2095,99 @@
         }
       }, 1200);
     }
+
+    // 2. Dark Finale Ambient Starlight & Shooting Star Canvas
+    function initFinaleStarCanvas() {
+      const canvas = document.getElementById('finaleStarCanvas');
+      const section = document.getElementById('darkFinaleSection');
+      if (!canvas || !section) return;
+      const ctx = canvas.getContext('2d');
+
+      let w = 0;
+      let h = 0;
+      const stars = [];
+      const finaleMeteors = [];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = section.offsetWidth;
+        h = section.offsetHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      for (let i = 0; i < 55; i++) {
+        stars.push({
+          x: Math.random() * (w || 420),
+          y: Math.random() * (h || 700),
+          r: Math.random() * 1.1 + 0.3,
+          alpha: Math.random() * 0.55 + 0.12,
+          delta: (Math.random() * 0.008 + 0.003) * (Math.random() > 0.5 ? 1 : -1),
+        });
+      }
+
+      function spawnFinaleMeteor() {
+        return {
+          x: Math.random() * (w || 420) * 0.85,
+          y: Math.random() * (h || 700) * 0.45 - 40,
+          len: Math.random() * 65 + 45,
+          speed: Math.random() * 1.1 + 1.1,
+          angle: Math.PI * 0.24,
+          alpha: Math.random() * 0.35 + 0.18,
+        };
+      }
+
+      for (let i = 0; i < 2; i++) {
+        finaleMeteors.push(spawnFinaleMeteor());
+      }
+
+      function animateFinale() {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120 && rect.bottom > -120) {
+          ctx.clearRect(0, 0, w, h);
+
+          for (const s of stars) {
+            s.alpha += s.delta;
+            if (s.alpha > 0.65 || s.alpha < 0.1) s.delta *= -1;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha.toFixed(2)})`;
+            ctx.fill();
+          }
+
+          for (let i = 0; i < finaleMeteors.length; i++) {
+            const m = finaleMeteors[i];
+            m.x += Math.cos(m.angle) * m.speed;
+            m.y += Math.sin(m.angle) * m.speed;
+
+            const tailX = m.x - Math.cos(m.angle) * m.len;
+            const tailY = m.y - Math.sin(m.angle) * m.len;
+
+            const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+            grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+            ctx.beginPath();
+            ctx.moveTo(m.x, m.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 0.85;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            if (m.x > w + 100 || m.y > h + 100) {
+              finaleMeteors[i] = spawnFinaleMeteor();
+            }
+          }
+        }
+        requestAnimationFrame(animateFinale);
+      }
+      animateFinale();
+    }
+    initFinaleStarCanvas();
   </script>
 </body>
 </html>
