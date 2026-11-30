@@ -211,9 +211,6 @@
         transform: translate(-50%, -50%) scale(9.5);
       }
     }
-    .enter-hint-pulse {
-      animation: enterPulse 2.4s ease-in-out infinite;
-    }
 
     /* Hero Kinetic Masthead (Scales & Pins to Header on Scroll) */
     #stickyNavHeader {
@@ -527,7 +524,7 @@
       <div class="enter-hint-pulse flex flex-col items-center gap-2.5">
         <span class="w-[1px] h-5 bg-gradient-to-b from-transparent to-white/40"></span>
         <span class="font-serifkr text-[11.5px] font-light tracking-[0.22em] text-white/55">
-          화면을 탭해주세요
+          화면을 탭하거나 위로 올려주세요
         </span>
       </div>
     </div>
@@ -1526,6 +1523,55 @@
       renderMeteors();
     }
     initMeteorCanvas();
+
+    // Support both Tap/Click and Natural Upward Swipe / Scroll Wheel on Intro Screen
+    (function bindIntroScrollAndSwipe() {
+      const overlay = document.getElementById('preloaderOverlay');
+      if (!overlay) return;
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      overlay.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches && e.touches.length > 0) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        },
+        { passive: true }
+      );
+
+      overlay.addEventListener(
+        'touchmove',
+        (e) => {
+          if (isEntering || !e.touches || e.touches.length === 0) return;
+          const dy = touchStartY - e.touches[0].clientY;
+          if (dy > 24) {
+            enterWeddingInvitation({
+              clientX: touchStartX,
+              clientY: touchStartY,
+            });
+          }
+        },
+        { passive: true }
+      );
+
+      overlay.addEventListener(
+        'wheel',
+        (e) => {
+          if (isEntering) return;
+          if (e.deltaY > 12) {
+            enterWeddingInvitation({
+              clientX: e.clientX || window.innerWidth * 0.5,
+              clientY: e.clientY || window.innerHeight * 0.65,
+            });
+          }
+        },
+        { passive: true }
+      );
+    })();
 
     function enterWeddingInvitation(evt) {
       if (isEntering) return;
