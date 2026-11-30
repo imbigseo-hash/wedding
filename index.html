@@ -112,52 +112,73 @@
       filter: grayscale(0%) contrast(1.03) saturate(1.05);
     }
 
-    /* 1. Cinematic Split-Curtain Preloader */
+    /* Cinematic Meteor Shower Intro Poster (Mobile-Optimized Bottom-Right Radial Reveal) */
     #preloaderOverlay {
       position: fixed;
       inset: 0;
+      width: 100%;
+      height: 100dvh;
       z-index: 60;
       pointer-events: auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-    }
-    .curtain-panel {
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 50%;
-      background-color: #000000;
-      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
-      will-change: transform;
-    }
-    .curtain-top {
-      top: 0;
-    }
-    .curtain-bottom {
-      bottom: 0;
+      overflow: hidden;
+      touch-action: manipulation;
+      cursor: pointer;
+      background: radial-gradient(circle at 75% 80%, #101218 0%, #050507 65%, #000000 100%);
+      --reveal-radius: 0%;
     }
     #preloaderOverlay.curtain-open {
       pointer-events: none;
+      -webkit-mask-image: radial-gradient(
+        circle at 88% 88%,
+        transparent var(--reveal-radius),
+        rgba(0, 0, 0, 0.25) calc(var(--reveal-radius) + 12%),
+        #000000 calc(var(--reveal-radius) + 28%)
+      );
+      mask-image: radial-gradient(
+        circle at 88% 88%,
+        transparent var(--reveal-radius),
+        rgba(0, 0, 0, 0.25) calc(var(--reveal-radius) + 12%),
+        #000000 calc(var(--reveal-radius) + 28%)
+      );
     }
-    #preloaderOverlay.curtain-open .curtain-top {
-      transform: translateY(-100%);
-    }
-    #preloaderOverlay.curtain-open .curtain-bottom {
-      transform: translateY(100%);
+    #meteorCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
     }
     #preloaderContent {
       position: relative;
       z-index: 2;
-      transition: opacity 0.45s ease, transform 0.45s ease;
+      padding-top: max(3.5rem, env(safe-area-inset-top, 20px));
+      padding-bottom: max(3.5rem, env(safe-area-inset-bottom, 24px));
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     }
     #preloaderOverlay.curtain-open #preloaderContent {
       opacity: 0;
-      transform: scale(0.96);
+      transform: scale(0.98);
+    }
+    @keyframes enterPulse {
+      0%, 100% {
+        opacity: 0.45;
+        transform: translateY(0);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+    }
+    .enter-hint-pulse {
+      animation: enterPulse 2.4s ease-in-out infinite;
     }
 
-    /* 2. Hero Kinetic Masthead (Scales & Pins to Header on Scroll) */
+    /* Hero Kinetic Masthead (Scales & Pins to Header on Scroll) */
     #stickyNavHeader {
       position: fixed;
       top: 0;
@@ -238,26 +259,6 @@
       stroke-dashoffset: 0;
     }
 
-    /* Clean Editorial Photo Frame Reveal (No Black Curtain) */
-    .shutter-frame {
-      overflow: hidden;
-      background-color: #F2F2F4;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .shutter-frame.is-revealed {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .shutter-img {
-      transform: scale(1.07);
-      transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .shutter-frame.is-revealed .shutter-img {
-      transform: scale(1);
-    }
-
     /* Dual-Track Reverse Film Strip Marquee */
     .film-track-forward {
       display: flex;
@@ -277,37 +278,6 @@
         transform: translate3d(-50%, 0, 0);
       }
     }
-
-    /* Double-Tap Editorial Line Heart Stamp */
-    .double-tap-heart {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%) scale(0.4);
-      pointer-events: none;
-      z-index: 25;
-      opacity: 0;
-      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
-      animation: heartStampPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes heartStampPop {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(0.45);
-      }
-      28% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1.08);
-      }
-      55% {
-        opacity: 0.95;
-        transform: translate(-50%, -50%) scale(0.98);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -62%) scale(1.05);
-      }
-    }
     @keyframes filmScrollReverse {
       0% {
         transform: translate3d(-50%, 0, 0);
@@ -317,7 +287,7 @@
       }
     }
 
-    /* 6. Mechanical Split-Flap Countdown Animation */
+    /* Mechanical Split-Flap Countdown Animation */
     .flip-digit {
       display: inline-block;
       perspective: 300px;
@@ -334,55 +304,6 @@
         transform: rotateX(0deg) translateY(0);
         opacity: 1;
       }
-    }
-
-    /* 7. 3D Card Tilt & Specular Glare */
-    .tilt-card {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform;
-    }
-    .tilt-card::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(
-        circle at var(--glare-x, 50%) var(--glare-y, 50%),
-        rgba(255, 255, 255, 0.35),
-        transparent 62%
-      );
-      transition: opacity 0.3s ease;
-    }
-    .tilt-card.tilting::after {
-      opacity: 1;
-    }
-
-    /* Interactive Touch Loupe */
-    #touchLoupe {
-      position: fixed;
-      width: 132px;
-      height: 132px;
-      border-radius: 9999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 0.5px rgba(0, 0, 0, 0.25);
-      pointer-events: none;
-      z-index: 45;
-      opacity: 0;
-      transform: translate(-50%, -115%) scale(0.85);
-      transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-      background-repeat: no-repeat;
-      filter: grayscale(100%) contrast(1.15);
-    }
-    body.color-developed #touchLoupe {
-      filter: grayscale(0%) contrast(1.04);
-    }
-    #touchLoupe.active {
-      opacity: 1;
-      transform: translate(-50%, -115%) scale(1);
     }
 
     /* Minimal Sound Equalizer Bars */
@@ -436,6 +357,39 @@
     .acc-inner {
       overflow: hidden;
     }
+
+    /* 3D Perspective Kinetic Runway Ribbon */
+    .runway-3d-stage {
+      position: relative;
+      z-index: 15;
+      overflow: hidden;
+      padding: 28px 0;
+      background-color: #FFFFFF;
+      perspective: 900px;
+      pointer-events: none;
+      user-select: none;
+    }
+    .runway-ribbon-band {
+      width: 140%;
+      margin-left: -20%;
+      padding: 11px 0;
+      white-space: nowrap;
+      will-change: transform;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    }
+    .runway-ribbon-dark {
+      background: linear-gradient(90deg, #0A0A0A 0%, #262626 50%, #0A0A0A 100%);
+      color: #FFFFFF;
+      border-top: 0.5px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 0.5px solid rgba(255, 255, 255, 0.25);
+    }
+    .runway-ribbon-silver {
+      margin-top: -6px;
+      background: linear-gradient(90deg, #E5E5EA 0%, #FFFFFF 50%, #D1D1D6 100%);
+      color: #000000;
+      border-top: 0.5px solid rgba(0, 0, 0, 0.12);
+      border-bottom: 0.5px solid rgba(0, 0, 0, 0.12);
+    }
   </style>
 </head>
 <body>
@@ -443,23 +397,43 @@
   <div class="paper-grain" aria-hidden="true"></div>
   <div id="darkroomWash" aria-hidden="true"></div>
 
-  <!-- Interactive Touch Loupe -->
-  <div id="touchLoupe" aria-hidden="true"></div>
-
   <!-- =================================================================
-       1. CINEMATIC SPLIT-CURTAIN PRELOADER (000% -> 100%)
+       1. CINEMATIC METEOR SHOWER INTRO POSTER (MOBILE OPTIMIZED)
   ================================================================== -->
-  <div id="preloaderOverlay" aria-hidden="true">
-    <div class="curtain-panel curtain-top"></div>
-    <div class="curtain-panel curtain-bottom"></div>
-    <div id="preloaderContent" class="flex flex-col items-center text-purewhite">
-      <span class="font-editorial italic text-[28px] tracking-[0.14em]">S &amp; Y</span>
-      <div class="w-32 h-[1px] bg-white/20 mt-4 overflow-hidden">
-        <div id="preloaderLine" class="h-full bg-purewhite w-0 transition-all duration-100"></div>
+  <div id="preloaderOverlay" onclick="enterWeddingInvitation()" role="button" tabindex="0" aria-label="터치하여 청첩장 열기">
+    <canvas id="meteorCanvas" aria-hidden="true"></canvas>
+
+    <div id="preloaderContent" class="flex flex-col items-center justify-between h-[100dvh] w-full max-w-[480px] px-6 text-purewhite select-none">
+      <!-- Top Editorial Issue Header -->
+      <div class="text-center pt-2">
+        <p class="font-editorial italic text-[11px] sm:text-[12px] tracking-[0.24em] text-white/55">
+          A WISH UPON A SHOOTING STAR
+        </p>
+        <div class="w-8 h-[0.5px] bg-white/30 mx-auto mt-2.5"></div>
       </div>
-      <span id="preloaderPercent" class="font-editorial text-[12px] tracking-[0.26em] text-white/65 mt-2.5">
-        000%
-      </span>
+
+      <!-- Center Pure Typography (Fluid Mobile Scale) -->
+      <div class="flex flex-col items-center text-center my-auto px-2">
+        <span class="font-editorial italic text-[24px] sm:text-[26px] tracking-[0.22em] text-white/90">
+          S &amp; Y
+        </span>
+        <p class="font-editorial text-[clamp(20px,5.8vw,25px)] tracking-[0.16em] uppercase text-purewhite mt-3.5 whitespace-nowrap">
+          DAEHEE &amp; YOOJEONG
+        </p>
+        <p class="font-serifkr text-[12px] sm:text-[12.5px] font-light tracking-[0.14em] text-white/65 mt-2">
+          2027년 5월 8일 토요일 오후 1시
+        </p>
+      </div>
+
+      <!-- Bottom Interactive Touch Prompt (Safe Area Protected) -->
+      <div class="flex flex-col items-center enter-hint-pulse pb-2">
+        <span class="px-6 py-3 rounded-full border border-white/30 bg-white/[0.08] backdrop-blur-md font-editorial text-[11px] tracking-[0.24em] uppercase text-purewhite active:scale-95 transition-transform">
+          TOUCH TO ENTER
+        </span>
+        <span class="text-[10.5px] tracking-[0.06em] text-white/45 mt-2.5">
+          화면을 터치하면 유성과 함께 초대장이 열립니다
+        </span>
+      </div>
     </div>
   </div>
 
@@ -523,16 +497,16 @@
           </p>
         </div>
 
-        <!-- Bottom Couple & Venue Meta + MONO/COLOR Glass Switch -->
+        <!-- Bottom Couple & Venue Meta + FILM COLOR/B&W Glass Switch -->
         <div id="heroBottomMeta" class="absolute bottom-11 inset-x-7 flex items-end justify-between text-purewhite">
           <div>
-            <p class="font-editorial italic text-[15px] tracking-[0.16em] text-white/80">
+            <p class="font-editorial italic text-[15px] tracking-[0.16em] text-white/85">
               Seo Daehee &amp; Park Yoojeong
             </p>
             <p class="font-serifkr text-[19px] font-light tracking-[0.12em] mt-1">
               서대희 · 박유정
             </p>
-            <p class="text-[11.5px] tracking-[0.06em] text-white/70 mt-2">
+            <p class="text-[11.5px] tracking-[0.06em] text-white/75 mt-2">
               제이아트컨벤션 1층 아모르홀
             </p>
           </div>
@@ -614,16 +588,16 @@
         <h2 class="font-editorial text-[26px] tracking-[0.06em] text-pureblack mt-0.5">THE ARCHIVE</h2>
       </div>
 
-      <!-- Spread 1: Full-Bleed Portrait with MONO/COLOR Switch -->
+      <!-- Spread 1: Full-Bleed Portrait with FILM/B&W Switch -->
       <figure class="mb-6">
         <div
-          data-gallery-idx="0"
-          class="gallery-tap-frame shutter-frame loupe-target relative w-full aspect-[3/4] rounded-2xl cursor-pointer"
+          onclick="openLightbox(0)"
+          class="shutter-frame relative w-full aspect-[3/4] rounded-2xl cursor-pointer"
         >
           <img
             src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=90"
             alt="웨딩 화보 1"
-            class="editorial-photo shutter-img w-full h-full object-cover"
+            class="editorial-photo shutter-img scroll-parallax-img w-full h-full object-cover"
           />
           <button
             type="button"
@@ -640,26 +614,26 @@
       <div id="dualGrid" class="grid grid-cols-2 gap-3.5 mb-6 items-start">
         <figure id="dualColLeft" class="will-change-transform">
           <div
-            data-gallery-idx="1"
-            class="gallery-tap-frame shutter-frame loupe-target relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer"
+            onclick="openLightbox(1)"
+            class="shutter-frame relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer"
           >
             <img
               src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=90"
               alt="웨딩 화보 2"
-              class="editorial-photo shutter-img w-full h-full object-cover"
+              class="editorial-photo shutter-img scroll-parallax-img w-full h-full object-cover"
             />
           </div>
         </figure>
 
         <figure id="dualColRight" class="mt-10 will-change-transform">
           <div
-            data-gallery-idx="2"
-            class="gallery-tap-frame shutter-frame loupe-target relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer"
+            onclick="openLightbox(2)"
+            class="shutter-frame relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer"
           >
             <img
               src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=90"
               alt="웨딩 화보 3"
-              class="editorial-photo shutter-img w-full h-full object-cover"
+              class="editorial-photo shutter-img scroll-parallax-img w-full h-full object-cover"
             />
           </div>
         </figure>
@@ -668,13 +642,13 @@
       <!-- Spread 4: Wide Cinema Ratio Frame -->
       <figure class="mb-4">
         <div
-          data-gallery-idx="3"
-          class="gallery-tap-frame shutter-frame loupe-target relative w-full aspect-[16/10] rounded-2xl cursor-pointer"
+          onclick="openLightbox(3)"
+          class="shutter-frame relative w-full aspect-[16/10] rounded-2xl cursor-pointer"
         >
           <img
             src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=90"
             alt="웨딩 화보 4"
-            class="editorial-photo shutter-img w-full h-full object-cover"
+            class="editorial-photo shutter-img scroll-parallax-img w-full h-full object-cover"
           />
         </div>
       </figure>
@@ -693,51 +667,63 @@
         SEO DAEHEE · PARK YOOJEONG · 2027.05.08 · AMOUR HALL ·
       </div>
 
-      <!-- Track 1: Forward Film Strip -->
+      <!-- Track 1: Forward Film Strip (Pure Ambient Motion, No Click Noise) -->
       <div class="overflow-hidden mb-3">
         <div class="film-track-forward gap-3 px-1.5">
-          <img onclick="openLightbox(0)" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(1)" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(2)" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(3)" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(4)" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
           <!-- Seamless Duplicate Set -->
-          <img onclick="openLightbox(0)" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(1)" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(2)" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(3)" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(4)" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-36 h-48 object-cover rounded-xl cursor-pointer" />
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
         </div>
       </div>
 
       <!-- Track 2: Reverse Film Strip -->
       <div class="overflow-hidden">
         <div class="film-track-reverse gap-3 px-1.5">
-          <img onclick="openLightbox(4)" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(3)" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(2)" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(1)" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(0)" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
           <!-- Seamless Duplicate Set -->
-          <img onclick="openLightbox(4)" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(3)" src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(2)" src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(1)" src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
-          <img onclick="openLightbox(0)" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-44 h-32 object-cover rounded-xl cursor-pointer" />
+          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
         </div>
       </div>
     </section>
 
     <!-- ===============================================================
+         4. 3D PERSPECTIVE KINETIC RUNWAY RIBBON
+    ================================================================ -->
+    <div id="runwayRibbonStage" class="runway-3d-stage" aria-hidden="true">
+      <div id="runwayRibbonTop" class="runway-ribbon-band runway-ribbon-dark font-editorial text-[13px] tracking-[0.24em] uppercase">
+        SEO DAEHEE &amp; PARK YOOJEONG · MAY 08, 2027 · AMOUR HALL · SEO DAEHEE &amp; PARK YOOJEONG · MAY 08, 2027 ·
+      </div>
+      <div id="runwayRibbonBottom" class="runway-ribbon-band runway-ribbon-silver font-editorial italic text-[13.5px] tracking-[0.2em]">
+        Forever Begins In May · J-Art Convention Gwangju · Forever Begins In May · J-Art Convention Gwangju ·
+      </div>
+    </div>
+
+    <!-- ===============================================================
          SECTION 4: 2027. 05. 08 CALENDAR & MECHANICAL SPLIT-FLAP COUNTDOWN
     ================================================================ -->
-    <section class="editorial-layer-elevated px-6 py-20 text-center">
+    <section id="calendarSection" class="editorial-layer-elevated px-6 py-20 text-center">
       <p class="font-editorial italic text-[15px] tracking-[0.2em] text-mutedgray">Date &amp; Time</p>
-      <h2 class="font-editorial text-[32px] tracking-[0.08em] text-pureblack mt-1">2027. 05. 08</h2>
+      <h2 id="scrollDateTitle" class="font-editorial text-[32px] tracking-[0.04em] text-pureblack mt-1 will-change-transform">2027. 05. 08</h2>
       <p class="text-[13.5px] text-charcoal mt-1.5">토요일 오후 1시 (13:00)</p>
 
-      <!-- 3D Tilt Glass Calendar Card (May 2027 — May 1 is Saturday) -->
-      <div class="tilt-card mt-9 p-6 rounded-3xl bg-applegray/85 border border-hairline shadow-sm">
+      <!-- Clean Editorial Calendar Card (May 2027 — May 1 is Saturday) -->
+      <div class="mt-9 p-6 rounded-3xl bg-applegray/85 border border-hairline shadow-sm">
         <div class="flex items-center justify-between pb-4 mb-4 border-b border-hairline">
           <span class="font-editorial italic text-[17px] text-pureblack">May 2027</span>
           <span class="text-[11px] tracking-[0.14em] uppercase text-mutedgray">SAT · 13:00</span>
@@ -1193,45 +1179,228 @@
     const dualGrid = document.getElementById('dualGrid');
     const dualColLeft = document.getElementById('dualColLeft');
     const dualColRight = document.getElementById('dualColRight');
+    const scrollParallaxImgs = document.querySelectorAll('.scroll-parallax-img');
+    const runwayRibbonStage = document.getElementById('runwayRibbonStage');
+    const runwayRibbonTop = document.getElementById('runwayRibbonTop');
+    const runwayRibbonBottom = document.getElementById('runwayRibbonBottom');
+    const calendarSection = document.getElementById('calendarSection');
+    const scrollDateTitle = document.getElementById('scrollDateTitle');
     const marqueeShowcase = document.getElementById('marqueeShowcase');
     const kineticWatermark = document.getElementById('kineticWatermark');
     const darkFinaleSection = document.getElementById('darkFinaleSection');
     const bgmToggleBtn = document.getElementById('bgmToggleBtn');
 
-    // 1. Cinematic Black Curtain Preloader Sequence (000% -> 100%)
-    function runCinematicPreloader() {
-      const overlay = document.getElementById('preloaderOverlay');
-      const percentEl = document.getElementById('preloaderPercent');
-      const lineEl = document.getElementById('preloaderLine');
-      if (!overlay || !percentEl || !lineEl) return;
+    // 1. Meteor Shower Canvas & Tap-to-Enter Bottom-Right Reveal Sequence
+    let meteorAnimId = null;
+    let isEntering = false;
+    const meteors = [];
+    const bgStars = [];
 
-      let progress = 0;
-      const timer = setInterval(() => {
-        progress += Math.floor(Math.random() * 9) + 6;
-        if (progress >= 100) {
-          progress = 100;
-          clearInterval(timer);
-          percentEl.textContent = '100%';
-          lineEl.style.width = '100%';
+    function initMeteorCanvas() {
+      const canvas = document.getElementById('meteorCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
 
-          setTimeout(() => {
-            overlay.classList.add('curtain-open');
-            if (heroImg) heroImg.style.transform = 'scale(1)';
-            setTimeout(() => {
-              document.body.classList.add('experience-started');
-              overlay.style.display = 'none';
-            }, 1250);
-          }, 260);
-        } else {
-          percentEl.textContent = `${String(progress).padStart(3, '0')}%`;
-          lineEl.style.width = `${progress}%`;
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Subtle Twinkling Night Stars
+      bgStars.length = 0;
+      for (let i = 0; i < 85; i++) {
+        bgStars.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.25 + 0.3,
+          alpha: Math.random() * 0.7 + 0.15,
+          speed: Math.random() * 0.012 + 0.004,
+        });
+      }
+
+      // Ambient slow diagonal meteors (Top-Left -> Bottom-Right direction)
+      function spawnMeteor() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        return {
+          x: Math.random() * w * 0.9 - w * 0.15,
+          y: Math.random() * h * 0.45 - 80,
+          len: Math.random() * 95 + 65,
+          speed: Math.random() * 1.6 + 1.5, // Slow, serene ambient drift
+          angle: Math.PI * 0.24, // Diagonal down-right
+          alpha: Math.random() * 0.5 + 0.25,
+          width: Math.random() * 1.0 + 0.55,
+          isHero: false,
+        };
+      }
+
+      for (let i = 0; i < 5; i++) {
+        const m = spawnMeteor();
+        m.x += Math.random() * 160;
+        m.y += Math.random() * 180;
+        meteors.push(m);
+      }
+
+      // Prominent Grand Shooting Star falling toward Bottom-Right of Mobile Frame on click
+      window.triggerHeroBottomRightMeteor = (onReachBottomRight) => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const frameWidth = Math.min(w, 480);
+        const frameLeft = (w - frameWidth) * 0.5;
+
+        const startX = frameLeft + frameWidth * 0.12;
+        const startY = h * 0.12;
+        const targetX = frameLeft + frameWidth * 0.88;
+        const targetY = h * 0.88;
+        const dx = targetX - startX;
+        const dy = targetY - startY;
+        const angle = Math.atan2(dy, dx);
+
+        meteors.push({
+          x: startX,
+          y: startY,
+          targetX,
+          targetY,
+          len: Math.min(frameWidth, h) * 0.65,
+          speed: Math.hypot(dx, dy) / 96, // Graceful ~1.6s descent to bottom-right
+          angle,
+          alpha: 1,
+          width: 3.2,
+          isHero: true,
+          triggeredReveal: false,
+          onReach: onReachBottomRight,
+        });
+      };
+
+      function renderMeteors() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // Draw Subtle Night Stars
+        for (const s of bgStars) {
+          s.alpha += s.speed;
+          if (s.alpha > 0.85 || s.alpha < 0.12) s.speed *= -1;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha.toFixed(2)})`;
+          ctx.fill();
         }
-      }, 42);
+
+        // Draw Diagonal Shooting Stars
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const vx = Math.cos(m.angle) * m.speed;
+          const vy = Math.sin(m.angle) * m.speed;
+          m.x += vx;
+          m.y += vy;
+
+          const tailX = m.x - Math.cos(m.angle) * m.len;
+          const tailY = m.y - Math.sin(m.angle) * m.len;
+
+          const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+          if (m.isHero) {
+            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grad.addColorStop(0.18, 'rgba(255, 255, 255, 0.85)');
+            grad.addColorStop(0.55, 'rgba(220, 230, 255, 0.35)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          } else {
+            grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
+            grad.addColorStop(0.3, `rgba(235, 240, 255, ${m.alpha * 0.45})`);
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = m.width;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Bright Meteor Head & Halo Glow
+          if (m.isHero) {
+            const halo = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 26);
+            halo.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+            halo.addColorStop(0.35, 'rgba(255, 255, 255, 0.35)');
+            halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, 26, 0, Math.PI * 2);
+            ctx.fillStyle = halo;
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.width * 1.25, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${m.alpha})`;
+          ctx.fill();
+
+          if (m.isHero) {
+            if (!m.triggeredReveal && m.x >= m.targetX * 0.82 && m.y >= m.targetY * 0.82) {
+              m.triggeredReveal = true;
+              if (typeof m.onReach === 'function') m.onReach();
+            }
+            if (m.x > w + m.len || m.y > h + m.len) {
+              meteors.splice(i, 1);
+            }
+          } else if (m.x > w + m.len || m.y > h + m.len) {
+            meteors[i] = spawnMeteor();
+          }
+        }
+
+        meteorAnimId = requestAnimationFrame(renderMeteors);
+      }
+
+      renderMeteors();
     }
-    if (document.readyState === 'complete') {
-      runCinematicPreloader();
-    } else {
-      window.addEventListener('load', runCinematicPreloader);
+    initMeteorCanvas();
+
+    function enterWeddingInvitation() {
+      if (isEntering) return;
+      isEntering = true;
+      const overlay = document.getElementById('preloaderOverlay');
+      if (!overlay) return;
+
+      // Request iOS Gyroscope permission on user tap
+      if (
+        typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof DeviceOrientationEvent.requestPermission === 'function'
+      ) {
+        DeviceOrientationEvent.requestPermission().catch(() => {});
+      }
+
+      const startBottomRightFadeReveal = () => {
+        overlay.classList.add('curtain-open');
+        if (heroImg) heroImg.style.transform = 'scale(1)';
+
+        const duration = 2400; // Slow, cinematic 2.4s radial fade-out from bottom-right
+        const startTime = performance.now();
+
+        function animateReveal(now) {
+          const t = Math.min((now - startTime) / duration, 1);
+          const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // Smooth ease-in-out
+          overlay.style.setProperty('--reveal-radius', `${(eased * 155).toFixed(2)}%`);
+
+          if (t < 1) {
+            requestAnimationFrame(animateReveal);
+          } else {
+            document.body.classList.add('experience-started');
+            if (meteorAnimId) cancelAnimationFrame(meteorAnimId);
+            overlay.style.display = 'none';
+          }
+        }
+        requestAnimationFrame(animateReveal);
+      };
+
+      if (typeof window.triggerHeroBottomRightMeteor === 'function') {
+        window.triggerHeroBottomRightMeteor(startBottomRightFadeReveal);
+      } else {
+        startBottomRightFadeReveal();
+      }
     }
 
     // 4. Split Invitation Text into Individual Words for Scroll-Scrubbed Highlight
@@ -1259,64 +1428,6 @@
     let velocityResetTimer = null;
     let gyroOffsetX = 0;
     let gyroOffsetY = 0;
-
-    // Interactive Touch Loupe (High-Res Magnifier on Long-Press without blocking vertical scroll)
-    const loupe = document.getElementById('touchLoupe');
-    const loupeTargets = document.querySelectorAll('.loupe-target');
-    let loupeHoldTimer = null;
-    let isLoupeActive = false;
-    let touchStartX = 0;
-    let touchStartY = 0;
-
-    function updateLoupePosition(target, clientX, clientY) {
-      if (!loupe) return;
-      const img = target.querySelector('img');
-      if (!img) return;
-      const rect = target.getBoundingClientRect();
-      const relX = clamp((clientX - rect.left) / rect.width, 0, 1);
-      const relY = clamp((clientY - rect.top) / rect.height, 0, 1);
-
-      loupe.style.backgroundImage = `url('${img.currentSrc || img.src}')`;
-      loupe.style.backgroundSize = `${rect.width * 2.25}px ${rect.height * 2.25}px`;
-      loupe.style.backgroundPosition = `${relX * 100}% ${relY * 100}%`;
-      loupe.style.left = `${clientX}px`;
-      loupe.style.top = `${clientY}px`;
-    }
-
-    loupeTargets.forEach((target) => {
-      target.addEventListener('pointerdown', (e) => {
-        touchStartX = e.clientX;
-        touchStartY = e.clientY;
-        clearTimeout(loupeHoldTimer);
-        loupeHoldTimer = setTimeout(() => {
-          isLoupeActive = true;
-          updateLoupePosition(target, e.clientX, e.clientY);
-          if (loupe) loupe.classList.add('active');
-        }, 320);
-      }, { passive: true });
-
-      target.addEventListener('pointermove', (e) => {
-        if (!isLoupeActive) {
-          if (Math.abs(e.clientX - touchStartX) > 6 || Math.abs(e.clientY - touchStartY) > 6) {
-            clearTimeout(loupeHoldTimer);
-          }
-          return;
-        }
-        updateLoupePosition(target, e.clientX, e.clientY);
-      }, { passive: true });
-
-      const stopLoupe = () => {
-        clearTimeout(loupeHoldTimer);
-        if (isLoupeActive) {
-          isLoupeActive = false;
-          if (loupe) loupe.classList.remove('active');
-        }
-      };
-
-      target.addEventListener('pointerup', stopLoupe, { passive: true });
-      target.addEventListener('pointerleave', stopLoupe, { passive: true });
-      target.addEventListener('pointercancel', stopLoupe, { passive: true });
-    });
 
     function onScrollFrame() {
       if (!appScroll) return;
@@ -1394,17 +1505,43 @@
           }
         });
 
+        // Subtle Editorial Rise on Invitation Text Block
+        if (scrubParagraph) {
+          const lift = (1 - storyProgress) * 14;
+          scrubParagraph.style.transform = `translate3d(0, ${lift}px, 0)`;
+        }
+
         if (storyProgress > 0.78) {
           signatureBox.classList.add('sig-drawn');
         }
       }
 
+      // Scroll-Driven Depth & Micro-Zoom inside Lookbook Frames
+      scrollParallaxImgs.forEach((imgEl) => {
+        const rect = imgEl.getBoundingClientRect();
+        if (rect.top < vh && rect.bottom > 0) {
+          const centerNorm = clamp((rect.top + rect.height * 0.5 - vh * 0.5) / vh, -1, 1);
+          const scaleVal = 1.08 - Math.abs(centerNorm) * 0.06;
+          const shiftY = centerNorm * 14;
+          imgEl.style.transform = `translate3d(0, ${shiftY}px, 0) scale(${scaleVal})`;
+        }
+      });
+
       if (dualGrid && dualColLeft && dualColRight) {
         const gridRect = dualGrid.getBoundingClientRect();
         if (gridRect.top < vh && gridRect.bottom > 0) {
           const gridNorm = (gridRect.top - vh * 0.5) / vh;
-          dualColLeft.style.transform = `translate3d(0, ${gridNorm * -18}px, 0)`;
-          dualColRight.style.transform = `translate3d(0, ${gridNorm * 26}px, 0)`;
+          dualColLeft.style.transform = `translate3d(0, ${gridNorm * -22}px, 0)`;
+          dualColRight.style.transform = `translate3d(0, ${gridNorm * 30}px, 0)`;
+        }
+      }
+
+      // Scroll-Driven Letter-Spacing Expansion on Wedding Date Title
+      if (calendarSection && scrollDateTitle) {
+        const calRect = calendarSection.getBoundingClientRect();
+        if (calRect.top < vh && calRect.bottom > 0) {
+          const calProgress = clamp((vh * 0.85 - calRect.top) / (vh * 0.55), 0, 1);
+          scrollDateTitle.style.letterSpacing = `${0.03 + calProgress * 0.09}em`;
         }
       }
 
@@ -1414,6 +1551,18 @@
           const mqNorm = (mqRect.top - vh * 0.5) / vh;
           const skewDeg = clamp(scrollVelocity * -0.28, -9, 9);
           kineticWatermark.style.transform = `translate3d(${mqNorm * 120}px, 0, 0) skewX(${skewDeg}deg)`;
+        }
+      }
+
+      // 3D Perspective Kinetic Runway Ribbon Twist & Opposing Slide
+      if (runwayRibbonStage && runwayRibbonTop && runwayRibbonBottom) {
+        const rbRect = runwayRibbonStage.getBoundingClientRect();
+        if (rbRect.top < vh && rbRect.bottom > 0) {
+          const rbNorm = clamp((rbRect.top + rbRect.height * 0.5 - vh * 0.5) / vh, -1, 1);
+          const rotY = rbNorm * 14;
+          const rotX = rbNorm * -8;
+          runwayRibbonTop.style.transform = `rotate(-3.2deg) rotateY(${rotY}deg) rotateX(${rotX}deg) translate3d(${rbNorm * -95}px, 0, 0)`;
+          runwayRibbonBottom.style.transform = `rotate(2.6deg) rotateY(${-rotY}deg) rotateX(${-rotX}deg) translate3d(${rbNorm * 95}px, 0, 0)`;
         }
       }
 
@@ -1496,7 +1645,7 @@
       window.requestAnimationFrame(onScrollFrame);
     }
 
-    // 5. Clean Editorial Photo Reveal Observer & Double-Tap Heart Stamp
+    // 5. Clean Editorial Photo Reveal Observer
     const shutterObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1508,65 +1657,6 @@
       { root: appScroll, threshold: 0.16 }
     );
     document.querySelectorAll('.shutter-frame').forEach((el) => shutterObserver.observe(el));
-
-    function spawnDoubleTapHeart(container) {
-      const heart = document.createElement('div');
-      heart.className = 'double-tap-heart';
-      heart.innerHTML = `
-        <svg width="58" height="58" viewBox="0 0 24 24" fill="rgba(255,255,255,0.22)" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-        </svg>
-      `;
-      container.appendChild(heart);
-      setTimeout(() => heart.remove(), 900);
-    }
-
-    document.querySelectorAll('.gallery-tap-frame').forEach((frame) => {
-      let lastTapTime = 0;
-      let singleTapTimer = null;
-      const idx = Number(frame.dataset.galleryIdx || 0);
-
-      frame.addEventListener('click', () => {
-        if (isLoupeActive) return;
-        const now = Date.now();
-        if (now - lastTapTime < 280) {
-          clearTimeout(singleTapTimer);
-          lastTapTime = 0;
-          spawnDoubleTapHeart(frame);
-        } else {
-          lastTapTime = now;
-          singleTapTimer = setTimeout(() => {
-            openLightbox(idx);
-          }, 260);
-        }
-      });
-    });
-
-    // 7. 3D Perspective Tilt + Specular Glass Glare
-    document.querySelectorAll('.tilt-card').forEach((card) => {
-      const handleMove = (clientX, clientY) => {
-        const rect = card.getBoundingClientRect();
-        const x = clamp((clientX - rect.left) / rect.width, 0, 1);
-        const y = clamp((clientY - rect.top) / rect.height, 0, 1);
-        const rotateX = (0.5 - y) * 9;
-        const rotateY = (x - 0.5) * 11;
-
-        card.classList.add('tilting');
-        card.style.setProperty('--glare-x', `${x * 100}%`);
-        card.style.setProperty('--glare-y', `${y * 100}%`);
-        card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
-      };
-
-      const resetTilt = () => {
-        card.classList.remove('tilting');
-        card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      };
-
-      card.addEventListener('pointermove', (e) => handleMove(e.clientX, e.clientY));
-      card.addEventListener('pointerleave', resetTilt);
-      card.addEventListener('pointerup', resetTilt);
-      card.addEventListener('pointercancel', resetTilt);
-    });
 
     // Self-Drawing Architectural Vector Map Observer
     const vectorMapBox = document.getElementById('vectorMapBox');
@@ -1744,7 +1834,6 @@
     }
 
     function openLightbox(idx) {
-      if (isLoupeActive) return;
       const modal = document.getElementById('lightboxModal');
       if (!modal) return;
       renderLightboxFrame(idx);
@@ -1864,24 +1953,28 @@
       copyText(window.location.href, '청첩장 링크가 클립보드에 복사되었습니다.');
     }
 
-    // Tmap App Deep-Link Launcher (No API Key Required)
+    // Safe Tmap App Launcher (Uses Hidden Iframe to Prevent Browser Error Page When Tmap Is Not Installed)
     function openTmapNavigation() {
       const destination = encodeURIComponent('제이아트컨벤션');
       const tmapScheme = `tmap://search?name=${destination}`;
-      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
-      const storeUrl = isIOS
-        ? 'https://apps.apple.com/kr/app/t-map/id431589174'
-        : 'https://play.google.com/store/apps/details?id=com.skt.tmap.ku';
-
       const start = Date.now();
-      window.location.href = tmapScheme;
+
+      const iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = tmapScheme;
+      document.body.appendChild(iframe);
 
       setTimeout(() => {
-        if (!document.hidden && Date.now() - start < 2000) {
-          showToast('티맵 앱이 설치되어 있지 않아 스토어로 이동합니다.');
-          window.location.href = storeUrl;
+        if (iframe.parentNode) {
+          iframe.parentNode.removeChild(iframe);
         }
-      }, 1500);
+        if (!document.hidden && Date.now() - start < 2000) {
+          copyText(
+            '광주전남통합특별시 서구 풍서좌로 269 제이아트컨벤션',
+            '티맵 앱이 설치되어 있지 않아 웨딩홀 주소가 자동 복사되었습니다.'
+          );
+        }
+      }, 1200);
     }
   </script>
 </body>
