@@ -578,105 +578,97 @@
   <main id="appScroll" class="relative w-full max-w-[480px] mx-auto bg-purewhite shadow-[0_0_60px_rgba(0,0,0,0.06)]">
 
     <!-- ===============================================================
-         HERO COVER SECTION (135dvh Kinetic Stage + Gyroscope Parallax)
+         SECTION 1: STICKY CINEMATIC COVER (145vh SCROLL TRACK)
     ================================================================ -->
-    <section id="heroTrack" class="relative h-[135dvh] bg-pureblack">
-      <div class="sticky top-0 h-[100dvh] w-full overflow-hidden">
-        <!-- Main Cover Portrait -->
+    <section id="heroTrack" class="relative h-[145dvh] bg-pureblack">
+      <div class="sticky top-0 h-[100dvh] w-full overflow-hidden bg-pureblack">
         <img
           id="heroImg"
-          src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1400&q=90"
-          alt="서대희 ♥ 박유정 메인 화보"
-          style="transform: scale(1.16);"
-          class="editorial-photo w-full h-full object-cover object-center transition-transform duration-150 ease-out"
+          src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=85"
+          alt="서대희 박유정 메인 웨딩 커버"
+          class="editorial-photo w-full h-full object-cover object-center will-change-transform"
+          style="transform: scale(1.08);"
         />
+        <!-- High-Contrast Editorial Vignette -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/15 to-black/75 pointer-events-none"></div>
 
-        <!-- Subtle Editorial Vignette -->
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/75"></div>
-
-        <!-- Top Date Label -->
-        <div id="heroTopDate" class="absolute top-16 inset-x-0 text-center pointer-events-none">
-          <p class="font-editorial italic text-[13px] tracking-[0.26em] text-white/80">
-            2027. 05. 08 · SAT 13:00
+        <!-- Top Date & Volume Eyebrow -->
+        <div id="heroTopDate" class="absolute top-12 inset-x-0 text-center text-purewhite pointer-events-none">
+          <p class="font-editorial italic text-[14px] tracking-[0.26em] opacity-90">
+            The Wedding Issue · 2027. 05. 08
           </p>
         </div>
 
-        <!-- Bottom Couple & Venue Meta + FILM COLOR/B&W Glass Switch -->
-        <div id="heroBottomMeta" class="absolute bottom-11 inset-x-7 flex items-end justify-between text-purewhite">
-          <div>
-            <p class="font-editorial italic text-[15px] tracking-[0.16em] text-white/85">
-              Seo Daehee &amp; Park Yoojeong
-            </p>
-            <p class="font-serifkr text-[19px] font-light tracking-[0.12em] mt-1">
-              서대희 · 박유정
-            </p>
-            <p class="text-[11.5px] tracking-[0.06em] text-white/75 mt-2">
-              제이아트컨벤션 1층 아모르홀
-            </p>
+        <!-- Bottom Venue & Scroll Cue -->
+        <div id="heroBottomMeta" class="absolute bottom-11 inset-x-0 px-6 text-center text-purewhite pointer-events-none">
+          <p class="font-serifkr text-[13px] font-light tracking-[0.14em] opacity-95">
+            2027년 5월 8일 토요일 오후 1시
+          </p>
+          <p class="text-[11.5px] tracking-[0.12em] opacity-75 mt-1">
+            제이아트컨벤션 1층 아모르홀
+          </p>
+          <div class="mt-6 flex flex-col items-center gap-2 opacity-65">
+            <span class="text-[9px] tracking-[0.28em] uppercase">SCROLL</span>
+            <span class="w-[1px] h-6 bg-gradient-to-b from-white to-transparent"></span>
           </div>
-
-          <button
-            type="button"
-            onclick="toggleDarkroomColor()"
-            class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-purewhite active:scale-95 transition-transform"
-          >
-            <span class="darkroom-dot w-1.5 h-1.5 rounded-full bg-white/60"></span>
-            <span class="darkroom-label font-editorial text-[10.5px] tracking-[0.18em] uppercase">MONO</span>
-          </button>
         </div>
       </div>
     </section>
 
     <!-- ===============================================================
-         SECTION 1: INVITATION STORY (Word-by-Word Scrub + Live Signature)
+         SECTION 1.5: INVITATION STATEMENT & LIVE FOUNTAIN PEN SIGNATURE
     ================================================================ -->
     <section id="storySection" class="editorial-layer px-7 pt-24 pb-20 text-center border-b border-hairline">
-      <p class="font-editorial italic text-[15px] tracking-[0.22em] text-mutedgray mb-7">
-        Invitation
-      </p>
+      <p class="font-editorial italic text-[15px] tracking-[0.22em] text-mutedgray mb-8">Invitation</p>
 
-      <p id="scrubParagraph" class="font-serifkr text-[15.5px] leading-[2.25] font-light tracking-[-0.01em] break-keep">
+      <p
+        id="scrubParagraph"
+        class="font-serifkr font-light text-[15.5px] leading-[2.25] tracking-[-0.01em] text-charcoal will-change-transform"
+      >
         서로 다른 계절을 걸어온 두 사람이<br />
-        이제 같은 빛 아래 나란히 서려 합니다.<br /><br />
-        오월의 맑은 햇살처럼<br />
-        다정하고 단단한 마음으로 살아가겠습니다.<br /><br />
-        귀한 걸음으로 함께해 주시면<br />
+        찬란한 오월의 햇살 아래<br />
+        하나의 이야기로 머물려 합니다.<br />
+        소중한 걸음으로 축복해 주시면<br />
         더없는 기쁨으로 간직하겠습니다.
       </p>
 
-      <!-- Fountain Pen Live Ink Signature -->
-      <div id="signatureBox" class="mt-11 flex flex-col items-center">
-        <svg viewBox="0 0 260 64" class="w-48 h-auto text-pureblack" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Daehee & Yoojeong Signature">
+      <!-- Live Fountain Pen Calligraphy Signature -->
+      <div id="signatureBox" class="mt-12 flex flex-col items-center">
+        <svg width="176" height="48" viewBox="0 0 180 50" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="서대희 박유정 서명">
           <path
             class="sig-path"
-            d="M22 44 C34 14, 54 12, 48 40 C44 54, 66 28, 78 34 C88 39, 96 24, 108 36 C116 44, 128 22, 140 36 C152 48, 166 16, 178 38 C186 50, 204 26, 218 35 C228 41, 238 30, 244 33"
-            stroke="currentColor"
-            stroke-width="1.35"
+            d="M16 33 C24 12, 42 10, 38 28 C35 39, 50 18, 62 24 C70 28, 66 36, 78 26 C88 18, 96 34, 108 24 C118 15, 128 33, 142 22 C151 15, 158 29, 166 25"
+            stroke="#000000"
+            stroke-width="1.25"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
         </svg>
+        <span class="font-editorial italic text-[12px] tracking-[0.2em] text-mutedgray mt-1">
+          Daehee &amp; Yoojeong
+        </span>
       </div>
 
-      <!-- Hosts & Couple Family Relationship -->
-      <div class="mt-10 pt-9 border-t border-hairline space-y-2.5 text-[14px] text-charcoal">
-        <p>
-          <strong class="font-semibold text-pureblack">서영삼 · 윤성숙</strong>
-          <span class="text-mutedgray mx-1.5">의 장남</span>
-          <strong class="font-semibold text-pureblack">대희</strong>
+      <!-- Groom & Bride Family Genealogy -->
+      <div class="mt-14 pt-10 border-t border-hairline space-y-3.5 text-[14.5px] text-charcoal">
+        <p class="tracking-[0.02em]">
+          <span class="font-medium text-pureblack">서영삼 · 윤성숙</span>
+          <span class="text-mutedgray text-[12.5px] mx-1.5">의 장남</span>
+          <strong class="font-semibold text-pureblack text-[16px]">대희</strong>
         </p>
-        <p>
-          <strong class="font-semibold text-pureblack">박현철 · 조현주</strong>
-          <span class="text-mutedgray mx-1.5">의 차녀</span>
-          <strong class="font-semibold text-pureblack">유정</strong>
+        <p class="tracking-[0.02em]">
+          <span class="font-medium text-pureblack">박현철 · 조현주</span>
+          <span class="text-mutedgray text-[12.5px] mx-1.5">의 장녀</span>
+          <strong class="font-semibold text-pureblack text-[16px]">유정</strong>
         </p>
       </div>
 
-      <div class="mt-8">
+      <!-- Contact Hosts Trigger -->
+      <div class="mt-9">
         <button
           type="button"
           onclick="openHostsModal()"
-          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-pureblack text-[11.5px] tracking-[0.14em] uppercase text-pureblack hover:bg-pureblack hover:text-purewhite active:scale-95 transition-all"
+          class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-pureblack text-[11.5px] font-medium tracking-[0.12em] uppercase text-pureblack hover:bg-pureblack hover:text-purewhite active:scale-95 transition-all"
         >
           <span>혼주에게 연락하기</span>
         </button>
@@ -684,78 +676,59 @@
     </section>
 
     <!-- ===============================================================
-         SECTION 2: EDITORIAL LOOKBOOK GALLERY (Clean Reveal + Dual Parallax)
+         SECTION 2: EDITORIAL LOOKBOOK GALLERY (ASYMMETRIC GRID + LIGHTBOX)
     ================================================================ -->
-    <section class="editorial-layer-elevated px-5 pt-20 pb-16">
-      <div class="px-1 mb-8">
-        <span class="font-editorial italic text-[14px] tracking-[0.18em] text-mutedgray block">Lookbook</span>
-        <h2 class="font-editorial text-[26px] tracking-[0.06em] text-pureblack mt-0.5">THE ARCHIVE</h2>
+    <section class="editorial-layer-elevated px-6 py-20">
+      <div class="mb-9 flex items-end justify-between">
+        <div>
+          <span class="font-editorial italic text-[14px] tracking-[0.18em] text-mutedgray block">Lookbook</span>
+          <h2 class="font-editorial text-[26px] tracking-[0.06em] text-pureblack mt-0.5">THE ARCHIVE</h2>
+        </div>
+
+        <button
+          type="button"
+          onclick="toggleDarkroomColor()"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-pureblack text-purewhite active:scale-95 transition-transform"
+        >
+          <span class="darkroom-dot w-1.5 h-1.5 rounded-full bg-white/60"></span>
+          <span class="darkroom-label font-editorial text-[10px] tracking-[0.18em] uppercase">MONO</span>
+        </button>
       </div>
 
-      <!-- Spread 1: Full-Bleed Portrait with FILM/B&W Switch -->
-      <figure class="mb-6">
-        <div
-          onclick="openLightbox(0)"
-          class="shutter-frame spotlight-card relative w-full aspect-[3/4] rounded-2xl cursor-pointer overflow-hidden"
-        >
+      <div class="space-y-4">
+        <div onclick="openLightbox(0)" class="spotlight-card cursor-pointer overflow-hidden rounded-2xl bg-applegray">
           <img
-            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=90"
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85"
             alt="웨딩 화보 1"
-            class="editorial-photo shutter-img scroll-parallax-img w-full h-full object-cover"
+            class="editorial-photo w-full aspect-[4/5] object-cover active:scale-[1.02]"
           />
-          <button
-            type="button"
-            onclick="event.stopPropagation(); toggleDarkroomColor();"
-            class="absolute bottom-3.5 right-3.5 z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/25 text-purewhite active:scale-95 transition-transform"
-          >
-            <span class="darkroom-dot w-1.5 h-1.5 rounded-full bg-white/60"></span>
-            <span class="darkroom-label font-editorial text-[10px] tracking-[0.18em] uppercase">MONO</span>
-          </button>
         </div>
-      </figure>
 
-      <!-- Spread 2 & 3: Dual-Speed Contrasting 2-Column Editorial Spread -->
-      <div id="dualGrid" class="grid grid-cols-2 gap-3.5 mb-6 items-start">
-        <figure id="dualColLeft" class="will-change-transform">
-          <div
-            onclick="openLightbox(1)"
-            class="shutter-frame spotlight-card relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer overflow-hidden"
-          >
+        <div class="grid grid-cols-2 gap-4">
+          <div onclick="openLightbox(1)" class="spotlight-card cursor-pointer overflow-hidden rounded-2xl bg-applegray">
             <img
-              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=90"
+              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85"
               alt="웨딩 화보 2"
-              class="editorial-photo shutter-img scroll-parallax-img w-full h-full object-cover"
+              class="editorial-photo w-full aspect-[3/4] object-cover active:scale-[1.02]"
             />
           </div>
-        </figure>
-
-        <figure id="dualColRight" class="mt-10 will-change-transform">
-          <div
-            onclick="openLightbox(2)"
-            class="shutter-frame spotlight-card relative w-full aspect-[3/4.2] rounded-2xl cursor-pointer overflow-hidden"
-          >
+          <div onclick="openLightbox(2)" class="spotlight-card cursor-pointer overflow-hidden rounded-2xl bg-applegray">
             <img
-              src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=90"
+              src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=85"
               alt="웨딩 화보 3"
-              class="editorial-photo shutter-img scroll-parallax-img w-full h-full object-cover"
+              class="editorial-photo w-full aspect-[3/4] object-cover active:scale-[1.02]"
             />
           </div>
-        </figure>
-      </div>
+        </div>
 
-      <!-- Spread 4: Wide Cinema Ratio Frame -->
-      <figure class="mb-4">
-        <div
-          onclick="openLightbox(3)"
-          class="shutter-frame spotlight-card relative w-full aspect-[16/10] rounded-2xl cursor-pointer overflow-hidden"
-        >
+        <div onclick="openLightbox(3)" class="spotlight-card cursor-pointer overflow-hidden rounded-2xl bg-applegray">
           <img
-            src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=90"
+            src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85"
             alt="웨딩 화보 4"
-            class="editorial-photo shutter-img scroll-parallax-img w-full h-full object-cover"
+            class="editorial-photo w-full aspect-[16/10] object-cover active:scale-[1.02]"
           />
         </div>
-      </figure>
+      </div>
     </section>
 
     <!-- ===============================================================
@@ -1293,11 +1266,6 @@
     const scrubParagraph = document.getElementById('scrubParagraph');
     const signatureBox = document.getElementById('signatureBox');
 
-    const dualGrid = document.getElementById('dualGrid');
-    const dualColLeft = document.getElementById('dualColLeft');
-    const dualColRight = document.getElementById('dualColRight');
-    const spotlightCards = document.querySelectorAll('.spotlight-card');
-    const scrollParallaxImgs = document.querySelectorAll('.scroll-parallax-img');
     const runwayRibbonStage = document.getElementById('runwayRibbonStage');
     const runwayRibbonTop = document.getElementById('runwayRibbonTop');
     const runwayRibbonBottom = document.getElementById('runwayRibbonBottom');
@@ -1307,17 +1275,20 @@
     const kineticWatermark = document.getElementById('kineticWatermark');
     const darkFinaleSection = document.getElementById('darkFinaleSection');
     const bgmToggleBtn = document.getElementById('bgmToggleBtn');
+    const spotlightCards = Array.from(document.querySelectorAll('.spotlight-card'));
 
     // 1. Meteor Shower Canvas & Tap-to-Enter Bottom-Right Reveal Sequence
     let meteorAnimId = null;
     let isEntering = false;
-    const meteors = [];
-    const bgStars = [];
 
     function initMeteorCanvas() {
       const canvas = document.getElementById('meteorCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
+
+      const meteors = [];
+      const bgStars = [];
+      const heroSparks = [];
 
       function resizeCanvas() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1370,10 +1341,10 @@
         const frameWidth = Math.min(w, 480);
         const frameLeft = (w - frameWidth) * 0.5;
 
-        const startX = frameLeft + frameWidth * 0.12;
-        const startY = h * 0.12;
-        const targetX = frameLeft + frameWidth * 0.88;
-        const targetY = h * 0.88;
+        const startX = frameLeft + frameWidth * 0.14;
+        const startY = h * 0.14;
+        const targetX = frameLeft + frameWidth * 0.86;
+        const targetY = h * 0.86;
         const dx = targetX - startX;
         const dy = targetY - startY;
         const angle = Math.atan2(dy, dx);
@@ -1383,11 +1354,11 @@
           y: startY,
           targetX,
           targetY,
-          len: Math.min(frameWidth, h) * 0.65,
+          len: Math.min(frameWidth, h) * 0.72,
           speed: Math.hypot(dx, dy) / 96, // Graceful ~1.6s descent to bottom-right
           angle,
           alpha: 1,
-          width: 3.2,
+          width: 2.2,
           isHero: true,
           triggeredReveal: false,
           onReach: onReachBottomRight,
@@ -1409,6 +1380,22 @@
           ctx.fill();
         }
 
+        // Draw Delicate Stardust Wake Particles Left Behind by Hero Meteor
+        for (let i = heroSparks.length - 1; i >= 0; i--) {
+          const sp = heroSparks[i];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.alpha -= sp.decay;
+          if (sp.alpha <= 0) {
+            heroSparks.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${sp.alpha.toFixed(3)})`;
+          ctx.fill();
+        }
+
         // Draw Diagonal Shooting Stars
         for (let i = meteors.length - 1; i >= 0; i--) {
           const m = meteors[i];
@@ -1417,45 +1404,106 @@
           m.x += vx;
           m.y += vy;
 
-          const tailX = m.x - Math.cos(m.angle) * m.len;
-          const tailY = m.y - Math.sin(m.angle) * m.len;
+          const cosA = Math.cos(m.angle);
+          const sinA = Math.sin(m.angle);
+          const tailX = m.x - cosA * m.len;
+          const tailY = m.y - sinA * m.len;
 
-          const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
           if (m.isHero) {
-            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-            grad.addColorStop(0.18, 'rgba(255, 255, 255, 0.85)');
-            grad.addColorStop(0.55, 'rgba(220, 230, 255, 0.35)');
-            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            // 1. Wide Soft Outer Nebula Mist Tail
+            const outerGrad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+            outerGrad.addColorStop(0, 'rgba(255, 255, 255, 0.35)');
+            outerGrad.addColorStop(0.35, 'rgba(215, 228, 255, 0.12)');
+            outerGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+            ctx.beginPath();
+            ctx.moveTo(m.x, m.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.strokeStyle = outerGrad;
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // 2. Sharp Tapered Inner Core Needle Tail (Polygon)
+            const perpX = -sinA * 1.9;
+            const perpY = cosA * 1.9;
+            const coreGrad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
+            coreGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            coreGrad.addColorStop(0.22, 'rgba(255, 255, 255, 0.78)');
+            coreGrad.addColorStop(0.65, 'rgba(230, 238, 255, 0.22)');
+            coreGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+            ctx.beginPath();
+            ctx.moveTo(m.x + cosA * 4, m.y + sinA * 4);
+            ctx.lineTo(m.x + perpX, m.y + perpY);
+            ctx.lineTo(tailX, tailY);
+            ctx.lineTo(m.x - perpX, m.y - perpY);
+            ctx.closePath();
+            ctx.fillStyle = coreGrad;
+            ctx.fill();
+
+            // 3. Soft Atmospheric Halo + Crisp 4-Point Starburst Flare at Head
+            const halo = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 32);
+            halo.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+            halo.addColorStop(0.25, 'rgba(240, 246, 255, 0.32)');
+            halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, 32, 0, Math.PI * 2);
+            ctx.fillStyle = halo;
+            ctx.fill();
+
+            // Delicate 4-point star sparkle rays
+            ctx.save();
+            ctx.translate(m.x, m.y);
+            const drawRay = (rx, ry, len, thickness) => {
+              const rGrad = ctx.createLinearGradient(-rx * len, -ry * len, rx * len, ry * len);
+              rGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+              rGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.92)');
+              rGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+              ctx.beginPath();
+              ctx.moveTo(-rx * len, -ry * len);
+              ctx.lineTo(rx * len, ry * len);
+              ctx.strokeStyle = rGrad;
+              ctx.lineWidth = thickness;
+              ctx.stroke();
+            };
+            drawRay(1, 0, 18, 0.9);
+            drawRay(0, 1, 18, 0.9);
+            drawRay(0.707, 0.707, 9, 0.55);
+            drawRay(0.707, -0.707, 9, 0.55);
+            ctx.restore();
+
+            // 4. Spawn Fine Stardust Sparkles along the Path
+            for (let sIdx = 0; sIdx < 2; sIdx++) {
+              heroSparks.push({
+                x: m.x - cosA * (Math.random() * 24) + (Math.random() - 0.5) * 9,
+                y: m.y - sinA * (Math.random() * 24) + (Math.random() - 0.5) * 9,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35 + 0.12,
+                r: Math.random() * 1.15 + 0.35,
+                alpha: Math.random() * 0.65 + 0.3,
+                decay: Math.random() * 0.014 + 0.008,
+              });
+            }
           } else {
+            const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
             grad.addColorStop(0, `rgba(255, 255, 255, ${m.alpha})`);
             grad.addColorStop(0.3, `rgba(235, 240, 255, ${m.alpha * 0.45})`);
             grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-          }
 
-          ctx.beginPath();
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(tailX, tailY);
-          ctx.strokeStyle = grad;
-          ctx.lineWidth = m.width;
-          ctx.lineCap = 'round';
-          ctx.stroke();
-
-          // Bright Meteor Head & Halo Glow
-          if (m.isHero) {
-            const halo = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, 26);
-            halo.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
-            halo.addColorStop(0.35, 'rgba(255, 255, 255, 0.35)');
-            halo.addColorStop(1, 'rgba(255, 255, 255, 0)');
             ctx.beginPath();
-            ctx.arc(m.x, m.y, 26, 0, Math.PI * 2);
-            ctx.fillStyle = halo;
+            ctx.moveTo(m.x, m.y);
+            ctx.lineTo(tailX, tailY);
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = m.width;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.width * 1.25, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${m.alpha})`;
             ctx.fill();
           }
-
-          ctx.beginPath();
-          ctx.arc(m.x, m.y, m.width * 1.25, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${m.alpha})`;
-          ctx.fill();
 
           if (m.isHero) {
             if (!m.triggeredReveal && m.x >= m.targetX && m.y >= m.targetY) {
@@ -1470,7 +1518,7 @@
           }
         }
 
-        if (!isEntering || meteors.some((m) => m.isHero)) {
+        if (!isEntering || meteors.some((m) => m.isHero) || heroSparks.length > 0) {
           meteorAnimId = requestAnimationFrame(renderMeteors);
         }
       }
@@ -1648,37 +1696,6 @@
         }
       }
 
-      // Scroll-Driven Depth & Micro-Zoom inside Lookbook Frames
-      scrollParallaxImgs.forEach((imgEl) => {
-        const rect = imgEl.getBoundingClientRect();
-        if (rect.top < vh && rect.bottom > 0) {
-          const centerNorm = clamp((rect.top + rect.height * 0.5 - vh * 0.5) / vh, -1, 1);
-          const scaleVal = 1.08 - Math.abs(centerNorm) * 0.06;
-          const shiftY = centerNorm * 14;
-          imgEl.style.transform = `translate3d(0, ${shiftY}px, 0) scale(${scaleVal})`;
-        }
-      });
-
-      // 3. Gallery Spotlight Focus Vignetting (Center frame shines brightest)
-      spotlightCards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        if (rect.top < vh && rect.bottom > 0) {
-          const distFromCenter = Math.abs(rect.top + rect.height * 0.5 - vh * 0.5);
-          const focusRatio = clamp(1 - distFromCenter / (vh * 0.65), 0, 1);
-          card.style.opacity = `${0.68 + focusRatio * 0.32}`;
-          card.style.setProperty('--vignette-opacity', `${(1 - focusRatio) * 0.72}`);
-        }
-      });
-
-      if (dualGrid && dualColLeft && dualColRight) {
-        const gridRect = dualGrid.getBoundingClientRect();
-        if (gridRect.top < vh && gridRect.bottom > 0) {
-          const gridNorm = (gridRect.top - vh * 0.5) / vh;
-          dualColLeft.style.transform = `translate3d(0, ${gridNorm * -22}px, 0)`;
-          dualColRight.style.transform = `translate3d(0, ${gridNorm * 30}px, 0)`;
-        }
-      }
-
       // Scroll-Driven Letter-Spacing Expansion on Wedding Date Title
       if (calendarSection && scrollDateTitle) {
         const calRect = calendarSection.getBoundingClientRect();
@@ -1707,6 +1724,18 @@
           runwayRibbonTop.style.transform = `rotate(-3.2deg) rotateY(${rotY}deg) rotateX(${rotX}deg) translate3d(${rbNorm * -95}px, 0, 0)`;
           runwayRibbonBottom.style.transform = `rotate(2.6deg) rotateY(${-rotY}deg) rotateX(${-rotX}deg) translate3d(${rbNorm * 95}px, 0, 0)`;
         }
+      }
+
+      // 3. Gallery Spotlight Focus Vignetting
+      if (spotlightCards.length) {
+        const viewportCenter = vh * 0.5;
+        spotlightCards.forEach((card) => {
+          const rect = card.getBoundingClientRect();
+          const cardCenter = rect.top + rect.height * 0.5;
+          const distNorm = clamp(Math.abs(cardCenter - viewportCenter) / (vh * 0.55), 0, 1);
+          card.style.opacity = `${1 - distNorm * 0.32}`;
+          card.style.setProperty('--vignette-opacity', `${(distNorm * 0.72).toFixed(2)}`);
+        });
       }
 
       clearTimeout(velocityResetTimer);
@@ -1763,19 +1792,6 @@
       );
       window.requestAnimationFrame(onScrollFrame);
     }
-
-    // 5. Clean Editorial Photo Reveal Observer
-    const shutterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed');
-          }
-        });
-      },
-      { root: appScroll, threshold: 0.16 }
-    );
-    document.querySelectorAll('.shutter-frame').forEach((el) => shutterObserver.observe(el));
 
     // Self-Drawing Architectural Vector Map Observer
     const vectorMapBox = document.getElementById('vectorMapBox');
