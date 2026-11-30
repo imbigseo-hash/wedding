@@ -9,7 +9,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="서대희 ♥ 박유정 결혼식에 초대합니다" />
   <meta property="og:description" content="2027년 5월 8일 토요일 오후 1시 · 제이아트컨벤션 1층 아모르홀" />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=85" />
+  <meta property="og:image" content="./assets/main.jpg" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -581,7 +581,8 @@
       <div class="sticky top-0 h-[100dvh] w-full overflow-hidden bg-pureblack">
         <img
           id="heroImg"
-          src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=85"
+          src="./assets/main.jpg"
+          onerror="this.onerror=null; this.src='https://placehold.co/900x1400/111111/FFFFFF?text=assets%2Fmain.jpg';"
           alt="서대희 박유정 메인 웨딩 커버"
           class="editorial-photo w-full h-full object-cover object-center will-change-transform"
           style="transform: scale(1.08);"
@@ -695,7 +696,8 @@
       <div class="space-y-4">
         <div onclick="openLightbox(0)" class="spotlight-card cursor-pointer overflow-hidden rounded-2xl bg-applegray">
           <img
-            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85"
+            src="./assets/photo1.jpg"
+            onerror="this.onerror=null; this.src='https://placehold.co/900x1125/F5F5F7/1D1D1F?text=assets%2Fphoto1.jpg';"
             alt="웨딩 화보 1"
             class="editorial-photo w-full aspect-[4/5] object-cover active:scale-[1.02]"
           />
@@ -704,14 +706,16 @@
         <div class="grid grid-cols-2 gap-4">
           <div onclick="openLightbox(1)" class="spotlight-card cursor-pointer overflow-hidden rounded-2xl bg-applegray">
             <img
-              src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85"
+              src="./assets/photo2.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/750x1000/F5F5F7/1D1D1F?text=assets%2Fphoto2.jpg';"
               alt="웨딩 화보 2"
               class="editorial-photo w-full aspect-[3/4] object-cover active:scale-[1.02]"
             />
           </div>
           <div onclick="openLightbox(2)" class="spotlight-card cursor-pointer overflow-hidden rounded-2xl bg-applegray">
             <img
-              src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=85"
+              src="./assets/photo3.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/750x1000/F5F5F7/1D1D1F?text=assets%2Fphoto3.jpg';"
               alt="웨딩 화보 3"
               class="editorial-photo w-full aspect-[3/4] object-cover active:scale-[1.02]"
             />
@@ -720,10 +724,41 @@
 
         <div onclick="openLightbox(3)" class="spotlight-card cursor-pointer overflow-hidden rounded-2xl bg-applegray">
           <img
-            src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85"
+            src="./assets/photo4.jpg"
+            onerror="this.onerror=null; this.src='https://placehold.co/900x1125/F5F5F7/1D1D1F?text=assets%2Fphoto4.jpg';"
             alt="웨딩 화보 4"
-            class="editorial-photo w-full aspect-[16/10] object-cover active:scale-[1.02]"
+            class="editorial-photo w-full aspect-[4/5] object-cover active:scale-[1.02]"
           />
+        </div>
+      </div>
+
+      <!-- =============================================================
+           BEHIND THE FILM: COUPLE TIMELAPSE VIDEO FRAME (assets/film.mp4)
+      ============================================================== -->
+      <div class="mt-14 pt-12 border-t border-hairline">
+        <div class="mb-5 flex items-end justify-between">
+          <div>
+            <span class="font-editorial italic text-[13.5px] tracking-[0.18em] text-mutedgray block">Motion Archive</span>
+            <h3 class="font-editorial text-[22px] tracking-[0.06em] text-pureblack mt-0.5">BEHIND THE FILM</h3>
+          </div>
+          <span class="font-editorial italic text-[11.5px] tracking-[0.16em] text-mutedgray">MAY 24, 2026</span>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl bg-pureblack border border-hairline shadow-sm">
+          <video
+            id="coupleFilmVideo"
+            src="./assets/film.mp4"
+            poster="./assets/photo1.jpg"
+            autoplay
+            loop
+            muted
+            playsinline
+            class="editorial-photo w-full aspect-[3/2] object-cover block"
+          ></video>
+          <div class="pointer-events-none absolute top-3.5 left-4 flex items-center gap-2 px-2.5 py-1 rounded-full bg-black/45 backdrop-blur-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+            <span class="font-editorial text-[9.5px] tracking-[0.2em] text-white/90 uppercase">REC · 16MM FILM</span>
+          </div>
         </div>
       </div>
     </section>
@@ -744,34 +779,34 @@
       <!-- Track 1: Forward Film Strip (Pure Ambient Motion, No Click Noise) -->
       <div class="overflow-hidden mb-3">
         <div class="film-track-forward gap-3 px-1.5">
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/main.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=MAIN';" alt="필름 1" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/photo1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=01';" alt="필름 2" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/photo2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=02';" alt="필름 3" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/photo3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=03';" alt="필름 4" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/photo4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=04';" alt="필름 5" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
           <!-- Seamless Duplicate Set -->
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/main.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=MAIN';" alt="필름 1" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/photo1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=01';" alt="필름 2" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/photo2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=02';" alt="필름 3" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/photo3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=03';" alt="필름 4" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
+          <img src="./assets/photo4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/450x600/E5E5EA/1D1D1F?text=04';" alt="필름 5" class="editorial-photo w-36 h-48 object-cover rounded-xl" />
         </div>
       </div>
 
       <!-- Track 2: Reverse Film Strip -->
       <div class="overflow-hidden">
         <div class="film-track-reverse gap-3 px-1.5">
-          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/photo4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=04';" alt="필름 5" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/photo3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=03';" alt="필름 4" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/photo2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=02';" alt="필름 3" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/photo1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=01';" alt="필름 2" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/main.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=MAIN';" alt="필름 1" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
           <!-- Seamless Duplicate Set -->
-          <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=600&q=80" alt="필름 5" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=600&q=80" alt="필름 4" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" alt="필름 3" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" alt="필름 2" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
-          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" alt="필름 1" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/photo4.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=04';" alt="필름 5" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/photo3.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=03';" alt="필름 4" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/photo2.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=02';" alt="필름 3" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/photo1.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=01';" alt="필름 2" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
+          <img src="./assets/main.jpg" onerror="this.onerror=null; this.src='https://placehold.co/600x420/E5E5EA/1D1D1F?text=MAIN';" alt="필름 1" class="editorial-photo w-44 h-32 object-cover rounded-xl" />
         </div>
       </div>
     </section>
@@ -1967,11 +2002,11 @@
 
     // 3. Swipeable Lightbox Gallery + Film Thumbnail Bar
     const galleryImages = [
-      'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=90',
-      'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=90',
-      'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=90',
-      'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=90',
-      'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=90',
+      './assets/photo1.jpg',
+      './assets/photo2.jpg',
+      './assets/photo3.jpg',
+      './assets/photo4.jpg',
+      './assets/main.jpg',
     ];
     let currentLbIdx = 0;
 
