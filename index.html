@@ -127,7 +127,9 @@
       overflow: hidden;
       touch-action: manipulation;
       cursor: pointer;
-      background: radial-gradient(circle at 75% 80%, #101218 0%, #050507 65%, #000000 100%);
+      background:
+        radial-gradient(ellipse at 26% 22%, rgba(255, 255, 255, 0.08) 0%, transparent 48%),
+        radial-gradient(circle at 75% 82%, #11141D 0%, #050609 62%, #000000 100%);
       --reveal-radius: 0%;
     }
     #preloaderOverlay.curtain-open {
@@ -172,6 +174,41 @@
       50% {
         opacity: 1;
         transform: translateY(-2px);
+      }
+    }
+    .enter-hint-pulse {
+      animation: enterPulse 2.4s ease-in-out infinite;
+    }
+    .constellation-line {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: drawConstellation 3.2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+    @keyframes drawConstellation {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    .touch-star-ripple {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.55);
+      transform: translate(-50%, -50%) scale(0.4);
+      pointer-events: none;
+      z-index: 65;
+      animation: starRippleExpand 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes starRippleExpand {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.4);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(9.5);
       }
     }
     .enter-hint-pulse {
@@ -400,40 +437,90 @@
   <!-- =================================================================
        1. CINEMATIC METEOR SHOWER INTRO POSTER (MOBILE OPTIMIZED)
   ================================================================== -->
-  <div id="preloaderOverlay" onclick="enterWeddingInvitation()" role="button" tabindex="0" aria-label="터치하여 청첩장 열기">
+  <div id="preloaderOverlay" onclick="enterWeddingInvitation(event)" role="button" tabindex="0" aria-label="화면을 탭하여 청첩장 열기">
     <canvas id="meteorCanvas" aria-hidden="true"></canvas>
 
-    <div id="preloaderContent" class="flex flex-col items-center justify-between h-[100dvh] w-full max-w-[480px] px-6 text-purewhite select-none">
-      <!-- Top Editorial Issue Header -->
-      <div class="text-center pt-2">
-        <p class="font-editorial italic text-[11px] sm:text-[12px] tracking-[0.24em] text-white/55">
-          A WISH UPON A SHOOTING STAR
-        </p>
-        <div class="w-8 h-[0.5px] bg-white/30 mx-auto mt-2.5"></div>
+    <!-- Couple's Birth Constellations (Cancer 7.7 & Scorpio 11.16) -->
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[52dvh] max-w-[480px] mx-auto z-[2]" aria-hidden="true">
+      <!-- Cancer Constellation (유정 7.7 · 게자리, Top Left) -->
+      <div class="absolute top-16 left-6 flex flex-col items-center">
+        <svg viewBox="0 0 130 105" class="w-32 h-24 overflow-visible" fill="none">
+          <polyline
+            class="constellation-line"
+            points="32,18 54,44 62,62 42,88"
+            stroke="rgba(255,255,255,0.34)"
+            stroke-width="0.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <line class="constellation-line" x1="62" y1="62" x2="96" y2="74" stroke="rgba(255,255,255,0.34)" stroke-width="0.7" stroke-linecap="round" />
+          <!-- Stars (Praesepe Beehive cluster glow at center) -->
+          <circle cx="32" cy="18" r="1.5" fill="#FFFFFF" opacity="0.85" />
+          <circle cx="54" cy="44" r="1.6" fill="#FFFFFF" opacity="0.9" />
+          <circle cx="62" cy="62" r="2.0" fill="#FFFFFF" />
+          <circle cx="62" cy="62" r="4.5" fill="rgba(255,255,255,0.18)" />
+          <circle cx="42" cy="88" r="1.5" fill="#FFFFFF" opacity="0.85" />
+          <circle cx="96" cy="74" r="1.6" fill="#FFFFFF" opacity="0.85" />
+        </svg>
+        <span class="font-serifkr text-[10px] font-light tracking-[0.18em] text-white/45 -mt-1">
+          유정 <span class="font-editorial tracking-[0.12em]">7.7</span>
+        </span>
       </div>
 
-      <!-- Center Pure Typography (Fluid Mobile Scale) -->
-      <div class="flex flex-col items-center text-center my-auto px-2">
-        <span class="font-editorial italic text-[24px] sm:text-[26px] tracking-[0.22em] text-white/90">
-          S &amp; Y
+      <!-- Scorpio Constellation (대희 11.16 · 전갈자리, Top Right) -->
+      <div class="absolute top-14 right-5 flex flex-col items-center">
+        <svg viewBox="0 0 150 110" class="w-36 h-28 overflow-visible" fill="none">
+          <polyline
+            class="constellation-line"
+            points="132,20 120,28 112,40 96,46 80,55 68,70 54,84 36,88 22,80 18,68"
+            stroke="rgba(255,255,255,0.34)"
+            stroke-width="0.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <line class="constellation-line" x1="120" y1="28" x2="136" y2="34" stroke="rgba(255,255,255,0.28)" stroke-width="0.65" />
+          <line class="constellation-line" x1="112" y1="40" x2="128" y2="48" stroke="rgba(255,255,255,0.28)" stroke-width="0.65" />
+          <!-- Stars (Antares bright heart star) -->
+          <circle cx="132" cy="20" r="1.4" fill="#FFFFFF" opacity="0.8" />
+          <circle cx="120" cy="28" r="1.5" fill="#FFFFFF" opacity="0.85" />
+          <circle cx="112" cy="40" r="1.4" fill="#FFFFFF" opacity="0.8" />
+          <circle cx="96" cy="46" r="2.2" fill="#FFFFFF" />
+          <circle cx="96" cy="46" r="5" fill="rgba(255,255,255,0.2)" />
+          <circle cx="80" cy="55" r="1.4" fill="#FFFFFF" opacity="0.8" />
+          <circle cx="68" cy="70" r="1.5" fill="#FFFFFF" opacity="0.85" />
+          <circle cx="54" cy="84" r="1.4" fill="#FFFFFF" opacity="0.8" />
+          <circle cx="36" cy="88" r="1.5" fill="#FFFFFF" opacity="0.85" />
+          <circle cx="22" cy="80" r="1.4" fill="#FFFFFF" opacity="0.8" />
+          <circle cx="18" cy="68" r="1.7" fill="#FFFFFF" opacity="0.9" />
+        </svg>
+        <span class="font-serifkr text-[10px] font-light tracking-[0.18em] text-white/45 -mt-1">
+          대희 <span class="font-editorial tracking-[0.12em]">11.16</span>
         </span>
-        <p class="font-editorial text-[clamp(20px,5.8vw,25px)] tracking-[0.16em] uppercase text-purewhite mt-3.5 whitespace-nowrap">
-          DAEHEE &amp; YOOJEONG
-        </p>
-        <p class="font-serifkr text-[12px] sm:text-[12.5px] font-light tracking-[0.14em] text-white/65 mt-2">
-          2027년 5월 8일 토요일 오후 1시
-        </p>
       </div>
+    </div>
 
-      <!-- Bottom Interactive Touch Prompt (Safe Area Protected) -->
-      <div class="flex flex-col items-center enter-hint-pulse pb-2">
-        <span class="px-6 py-3 rounded-full border border-white/30 bg-white/[0.08] backdrop-blur-md font-editorial text-[11px] tracking-[0.24em] uppercase text-purewhite active:scale-95 transition-transform">
-          TOUCH TO ENTER
-        </span>
-        <span class="text-[10.5px] tracking-[0.06em] text-white/45 mt-2.5">
-          화면을 터치하면 유성과 함께 초대장이 열립니다
+    <!-- Center Song Lyric Title & Bottom Tap Hint -->
+    <div id="preloaderContent" class="w-full max-w-[420px] h-full px-6 flex flex-col items-center justify-between text-purewhite text-center select-none">
+      <div class="h-10" aria-hidden="true"></div>
+
+      <h2 class="font-serifkr font-light text-[clamp(24px,6.4vw,30px)] leading-[1.75] tracking-[0.16em] text-purewhite drop-shadow-[0_4px_24px_rgba(255,255,255,0.22)]">
+        “소원을 빌어<br />영원하도록”
+      </h2>
+
+      <div class="enter-hint-pulse flex flex-col items-center gap-2.5">
+        <span class="w-[1px] h-6 bg-gradient-to-b from-transparent to-white/60"></span>
+        <span class="font-serifkr text-[12px] font-light tracking-[0.22em] text-white/80">
+          화면을 탭해주세요
         </span>
       </div>
+    </div>
+
+    <!-- Bottom Horizon Mountain Ridge & Moonlight Water Shimmer -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 z-[1]" aria-hidden="true">
+      <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black via-black/90 to-transparent"></div>
+      <div class="absolute bottom-7 left-1/2 -translate-x-1/2 w-56 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
+      <div class="absolute bottom-5 left-1/2 -translate-x-1/2 w-36 h-[0.5px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+      <div class="absolute bottom-3 left-1/2 -translate-x-1/2 w-20 h-[0.5px] bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
     </div>
   </div>
 
@@ -1340,30 +1427,54 @@
           ctx.fill();
 
           if (m.isHero) {
-            if (!m.triggeredReveal && m.x >= m.targetX * 0.82 && m.y >= m.targetY * 0.82) {
+            if (!m.triggeredReveal && m.x >= m.targetX && m.y >= m.targetY) {
               m.triggeredReveal = true;
               if (typeof m.onReach === 'function') m.onReach();
             }
-            if (m.x > w + m.len || m.y > h + m.len) {
+            if (m.x > w + 240 || m.y > h + 240) {
               meteors.splice(i, 1);
             }
-          } else if (m.x > w + m.len || m.y > h + m.len) {
+          } else if (m.x > w + 180 || m.y > h + 180) {
             meteors[i] = spawnMeteor();
           }
         }
 
-        meteorAnimId = requestAnimationFrame(renderMeteors);
+        if (!isEntering || meteors.some((m) => m.isHero)) {
+          meteorAnimId = requestAnimationFrame(renderMeteors);
+        }
       }
 
       renderMeteors();
     }
     initMeteorCanvas();
 
-    function enterWeddingInvitation() {
+    function enterWeddingInvitation(evt) {
       if (isEntering) return;
       isEntering = true;
       const overlay = document.getElementById('preloaderOverlay');
       if (!overlay) return;
+
+      // Spawn Moonlight Star Ripple at Exact Touch Coordinates
+      const tapX = evt && typeof evt.clientX === 'number' ? evt.clientX : window.innerWidth * 0.5;
+      const tapY = evt && typeof evt.clientY === 'number' ? evt.clientY : window.innerHeight * 0.65;
+      const ripple = document.createElement('div');
+      ripple.className = 'touch-star-ripple';
+      ripple.style.left = `${tapX}px`;
+      ripple.style.top = `${tapY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 1400);
+
+      // Gentle Piano Chord Chime on Touch
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            setTimeout(() => playSoftPianoNote(freq), idx * 140);
+          });
+        }
+      } catch (e) {}
 
       // Request iOS Gyroscope permission on user tap
       if (
